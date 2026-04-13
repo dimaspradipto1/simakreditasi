@@ -1,6 +1,8 @@
 <!-- ======= Footer ======= -->
     <footer id="footer" class="footer">
-        <div class="copyright">
-            &copy; Copyright {{ date('Y') }} <strong><span>SIM AKREDITASI</span></strong>. All Rights Reserved
+        <div class="container">
+            <div class="copyright">
+                &copy; Hak Cipta {{ date('Y') }} <strong><span>SIM AKREDITASI</span></strong>. Semua Hak Dilindungi Undang-Undang
+            </div>
         </div>
     </footer><!-- End Footer -->

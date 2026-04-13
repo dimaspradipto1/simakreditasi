@@ -12,14 +12,7 @@
         </nav>
     </div>
 
-    @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
-    <div class="card">
+    <div class="card border-top border-success border-4">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="card-title m-0">Data Pengguna</h5>
             <a href="{{ route('users.create') }}" class="btn btn-primary rounded btn-sm">

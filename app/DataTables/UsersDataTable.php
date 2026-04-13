@@ -37,10 +37,10 @@ class UsersDataTable extends DataTable
                                 title="Ubah Password">
                             <i class="bi bi-key"></i>
                         </button>
-                        <form action="' . route('users.destroy', $row->id) . '" method="POST" class="d-inline" onsubmit="return confirm(\'Apakah Anda yakin ingin menghapus data ini?\')">
+                        <form action="' . route('users.destroy', $row->id) . '" method="POST" class="d-inline">
                             ' . csrf_field() . '
                             ' . method_field('DELETE') . '
-                            <button type="submit" class="btn btn-danger btn-sm rounded" title="Hapus Pengguna">
+                            <button type="submit" class="btn btn-danger btn-sm rounded delete-btn" title="Hapus Pengguna">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </form>

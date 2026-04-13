@@ -1,7 +1,7 @@
- <header id="header" class="header fixed-top d-flex align-items-center">
-
+<header id="header" class="header d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center justify-content-between">
-            <a href="index.html" class="logo d-flex align-items-center">
+            <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center">
                 <img src="{{ asset('assets/img/logouis.png') }}" alt="">
                 <span class="d-none d-lg-block">SIM AKREDITASI</span>
             </a>
@@ -10,7 +10,7 @@
 
         <div class="search-bar">
             <form class="search-form d-flex align-items-center" method="POST" action="#">
-                <input type="text" name="query" placeholder="Search" title="Enter search keyword">
+                <input type="text" name="query" placeholder="Mencari" title="Enter search keyword">
                 <button type="submit" title="Search"><i class="bi bi-search"></i></button>
             </form>
         </div><!-- End Search Bar -->
@@ -225,5 +225,5 @@
 
             </ul>
         </nav><!-- End Icons Navigation -->
-
-    </header><!-- End Header -->
+    </div>
+</header><!-- End Header -->

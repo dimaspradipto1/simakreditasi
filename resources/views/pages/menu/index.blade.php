@@ -367,46 +367,61 @@
 
         .sub-card {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 14px;
+            text-align: center;
+            gap: 12px;
             padding: 16px;
             background: #fff;
             border: 1.5px solid #e2e6f0;
-            border-radius: 10px;
+            border-radius: 12px;
             cursor: pointer;
             text-decoration: none;
             color: #333;
-            transition: all .2s;
+            transition: all .25s ease;
         }
 
         .sub-card:hover {
             border-color: #1a3a6e;
-            background: #f0f4ff;
+            background: #f8faff;
             color: #1a3a6e;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(26, 58, 110, .1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(26, 58, 110, .08);
         }
 
         .sub-card .sc-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 9px;
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 24px;
             flex-shrink: 0;
+            overflow: hidden;
+            background: #fff;
+            padding: 6px;
+        }
+
+        .sub-card .sc-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .sub-card .sc-text p {
-            margin: 0;
+            margin: 0 0 2px 0;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
         }
 
         .sub-card .sc-text span {
-            font-size: 10.5px;
-            color: #888;
+            font-size: 10px;
+            color: #778;
+            line-height: 1.3;
+            display: block;
         }
 
         /* Scrollbar */
@@ -607,32 +622,28 @@
                 icon: '<i class="bi bi-journal-richtext"></i>',
                 iconClass: 'c-orange',
                 items: [{
-                        icon: 'bi-folder2-open',
-                        cls: 'c-orange',
+                        img: '{{ asset("assets/img/logo-lam-ifokom.png") }}',
                         href: '#',
-                        label: 'Dokumen Akreditasi',
-                        desc: 'Kelola berkas akreditasi'
+                        label: 'LAM INFOKOM',
+                        desc: 'Lembaga Akreditasi Informatika & Komputer'
                     },
                     {
-                        icon: 'bi-clipboard-check',
-                        cls: 'c-teal',
+                        img: '{{ asset("assets/img/logo-lamemba.png") }}',
                         href: '#',
-                        label: 'Evaluasi Diri',
-                        desc: 'Borang & laporan evaluasi'
+                        label: 'LAMEMBA',
+                        desc: 'Lembaga Akreditasi Manajemen & Bisnis'
                     },
                     {
-                        icon: 'bi-award',
-                        cls: 'c-yellow',
+                        img: '{{ asset("assets/img/logo-lamptkes.png") }}',
                         href: '#',
-                        label: 'Sertifikasi',
-                        desc: 'Status & hasil akreditasi'
+                        label: 'LAM Kes',
+                        desc: 'Lembaga Akreditasi Kesehatan'
                     },
                     {
-                        icon: 'bi-calendar-check',
-                        cls: 'c-purple',
+                        img: '{{ asset("assets/img/logo-lam-teknik.png") }}',
                         href: '#',
-                        label: 'Jadwal Visitasi',
-                        desc: 'Kalender agenda visitasi'
+                        label: 'LAM TEKNIK',
+                        desc: 'Lembaga Akreditasi Teknik & Rekayasa'
                     },
                 ]
             },
@@ -824,9 +835,13 @@
             const grid = document.getElementById('sub-grid');
             grid.innerHTML = '';
             data.items.forEach(item => {
+                const iconHtml = item.img
+                    ? `<img src="${item.img}" alt="${item.label}">`
+                    : `<i class="bi ${item.icon}"></i>`;
+                const clsExtra = item.img ? '' : (item.cls || '');
                 grid.innerHTML += `
                 <a href="${item.href}" class="sub-card">
-                    <div class="sc-icon ${item.cls}"><i class="bi ${item.icon}"></i></div>
+                    <div class="sc-icon ${clsExtra}">${iconHtml}</div>
                     <div class="sc-text">
                         <p>${item.label}</p>
                         <span>${item.desc}</span>
