@@ -23,7 +23,7 @@
             <div class="table-responsive">
                 {{ $dataTable->table([
                     'class' => 'table table-striped table-bordered',
-                    'style' => 'width:100%;',
+                'style' => 'width:100%;',
                 ]) }}
             </div>
         </div>

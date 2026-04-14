@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FakultasController;
+use App\Http\Controllers\KerjaSamaController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramStudiController;
@@ -33,4 +34,5 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::resource('/programstudi', ProgramStudiController::class);
     Route::post('/programstudi/{id}/logo', [ProgramStudiController::class, 'updateLogo'])->name('programstudi.updateLogo');
     Route::resource('/visimisi', VisiMisiController::class);
+    Route::resource('/kerjasama', KerjaSamaController::class);
 });
