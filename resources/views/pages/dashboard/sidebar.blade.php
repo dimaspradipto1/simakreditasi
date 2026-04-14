@@ -73,7 +73,7 @@
                             class="bi bi-chevron-down ms-auto"></i>
                     </a>
                     <ul id="master-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
-                        <li>
+                        {{-- <li>
                             <a href="{{ route('fakultas.index') }}">
                                 <i class="bi bi-circle"></i><span>Fakultas</span>
                             </a>
@@ -82,6 +82,22 @@
                             <a href="components-accordion.html">
                                 <i class="bi bi-circle"></i><span>Program Studi</span>
                             </a> 
+                        </li> --}}
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <i class="bi bi-circle"></i><span>Perguruan Tinggi</span><i class="bi bi-chevron-right ms-auto"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="#"><span>Profil Perguruan Tinggi</span></a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('fakultas.index') }}"><span>Fakultas</span></a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('programstudi.index') }}"><span>Program Studi</span></a>
+                                </li>
+                            </ul>
                         </li>
                         <li class="dropdown-submenu">
                             <a href="#">

@@ -193,13 +193,19 @@
             padding: 8px 20px;
             color: #444;
             font-size: 14px;
-            display: block;
+            display: flex;
+            align-items: center;
             transition: 0.2s;
         }
 
         .sidebar-nav .nav-content a:hover {
             background: #f0f4fb;
             color: #198754;
+        }
+
+        .sidebar-nav .nav-content a i {
+            margin-right: 8px;
+            font-size: 10px;
         }
 
         .header-nav .nav-profile img {
