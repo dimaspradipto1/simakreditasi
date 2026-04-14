@@ -38,8 +38,20 @@ class ProgramStudi extends Model
         'website',
     ];
 
+    protected $casts = [
+        'akreditasi_tgl_sk' => 'date',
+        'pendirian_tgl_sk' => 'date',
+        'pendirian_tgl' => 'date',
+    ];
+
     public function fakultas()
     {
         return $this->belongsTo(Fakultas::class, 'fakultas_id');
     }
+
+    public function visimisi()
+    {
+        return $this->hasOne(VisiMisi::class);
+    }
+    
 }

@@ -75,7 +75,7 @@
                 margin: 0 !important;
                 z-index: 1000 !important;
                 border-bottom: 1px solid #f2f4f8;
-                box-shadow: 0px 2px 10px rgba(0,0,0,0.05);
+                box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.05);
             }
 
             #sidebar .sidebar-nav {
@@ -107,7 +107,8 @@
 
             #main {
                 margin-left: 0 !important;
-                padding-top: 100px !important; /* Header(70) + Sidebar(60) + Gap(10) */
+                padding-top: 100px !important;
+                /* Header(70) + Sidebar(60) + Gap(10) */
             }
 
             .toggle-sidebar-btn {
@@ -132,7 +133,7 @@
                 padding: 10px 0;
             }
 
-            .sidebar-nav .nav-content .dropdown-submenu:hover > .dropdown-menu {
+            .sidebar-nav .nav-content .dropdown-submenu:hover>.dropdown-menu {
                 display: block;
                 animation: dropdownFadeIn 0.3s ease;
             }
@@ -144,14 +145,18 @@
                 padding: 0 15px !important;
                 height: 60px !important;
             }
+
             #main {
-                padding-top: 5px !important; /* Header(60) + Gap(20) */
+                padding-top: 5px !important;
+                /* Header(60) + Gap(20) */
                 margin-left: 0 !important;
             }
+
             #sidebar {
                 z-index: 9999 !important;
                 top: 60px !important;
             }
+
             .sidebar-nav {
                 display: block !important;
             }
@@ -262,6 +267,9 @@
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.js"></script>
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {{-- ckeditor --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ckeditor/4.16.2/ckeditor.js"></script>
 
     @stack('scripts')
 

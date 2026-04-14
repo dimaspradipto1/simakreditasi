@@ -5,7 +5,7 @@
         <h1>Detail Program Studi</h1>
         <nav>
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Beranda</a></li>
                 <li class="breadcrumb-item">Master Data</li>
                 <li class="breadcrumb-item"><a href="{{ route('programstudi.index') }}">Program Studi</a></li>
                 <li class="breadcrumb-item active">Detail</li>
@@ -40,7 +40,7 @@
                     <a href="#" class="list-group-item list-group-item-action active bg-info border-info py-3 px-4">
                         <i class="bi bi-person-lines-fill me-2"></i> Detail Profil
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action py-3 px-4 text-secondary">
+                    <a href="{{ route('visimisi.index', ['program_studi_id' => $programstudi->id]) }}" class="list-group-item list-group-item-action py-3 px-4 text-secondary">
                         <i class="bi bi-eye me-2"></i> Visi dan Misi
                     </a>
                     <a href="#" class="list-group-item list-group-item-action py-3 px-4 text-secondary">
@@ -149,7 +149,7 @@
                             </div>
                             <div class="row mb-2 border-thin pb-2">
                                 <span class="col-sm-5 text-secondary">Tanggal SK Akreditasi</span>
-                                <span class="col-sm-7 text-dark">{{ $programstudi->akreditasi_tgl_sk ?? '-' }}</span>
+                                <span class="col-sm-7 text-dark">{{ $programstudi->akreditasi_tgl_sk ? $programstudi->akreditasi_tgl_sk->translatedFormat('d F Y') : '-' }}</span>
                             </div>
                         </div>
                         <div class="col-lg-6">
@@ -175,7 +175,7 @@
                             </div>
                             <div class="row mb-2 border-thin pb-2">
                                 <span class="col-sm-5 text-secondary">Tanggal SK Pendirian</span>
-                                <span class="col-sm-7 text-dark">{{ $programstudi->pendirian_tgl_sk ?? '-' }}</span>
+                                <span class="col-sm-7 text-dark">{{ $programstudi->pendirian_tgl_sk ? $programstudi->pendirian_tgl_sk->translatedFormat('d F Y') : '-' }}</span>
                             </div>
                             <div class="row mb-2 border-thin pb-2">
                                 <span class="col-sm-5 text-secondary">Penandatangan SK</span>
@@ -185,7 +185,7 @@
                         <div class="col-lg-6">
                             <div class="row mb-2 border-thin pb-2">
                                 <span class="col-sm-5 text-secondary">Tanggal Pendirian</span>
-                                <span class="col-sm-7 text-dark">{{ $programstudi->pendirian_tgl ?? '-' }}</span>
+                                <span class="col-sm-7 text-dark">{{ $programstudi->pendirian_tgl ? $programstudi->pendirian_tgl->translatedFormat('d F Y') : '-' }}</span>
                             </div>
                             <div class="row mb-2 border-thin pb-2">
                                 <span class="col-sm-5 text-secondary">URL File SK Pendirian</span>

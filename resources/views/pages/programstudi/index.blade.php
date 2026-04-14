@@ -5,7 +5,7 @@
         <h1>Manajemen Program Studi</h1>
         <nav>
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Beranda</a></li>
                 <li class="breadcrumb-item">Master Data</li>
                 <li class="breadcrumb-item active">Program Studi</li>
             </ol>

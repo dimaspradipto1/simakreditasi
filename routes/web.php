@@ -7,6 +7,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramStudiController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\VisiMisiController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -31,4 +32,5 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::resource('/fakultas', FakultasController::class);
     Route::resource('/programstudi', ProgramStudiController::class);
     Route::post('/programstudi/{id}/logo', [ProgramStudiController::class, 'updateLogo'])->name('programstudi.updateLogo');
+    Route::resource('/visimisi', VisiMisiController::class);
 });
