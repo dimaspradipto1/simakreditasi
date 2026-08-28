@@ -19,7 +19,7 @@
                     <div class="card-body">
                         <h5 class="card-title">Form Edit Pengguna: {{ $user->name }}</h5>
 
-                        <form action="{{ route('users.update', $user->id) }}" method="POST" class="row g-3">
+                        <form action="{{ route('users.update', $user->id) }}" method="POST" class="row g-3" id="userForm">
                             @csrf
                             @method('PUT')
                             
@@ -101,7 +101,7 @@
 
                             <div class="text-end mt-4">
                                 <a href="{{ route('users.index') }}" class="btn btn-secondary px-4">Batal</a>
-                                <button type="submit" class="btn btn-warning px-4">Perbarui Data</button>
+                                <button type="submit" class="btn btn-warning px-4" id="btnSubmit">Perbarui Data</button>
                             </div>
                         </form>
                     </div>
@@ -117,6 +117,10 @@
             $('#showPassword').on('change', function() {
                 const type = $(this).is(':checked') ? 'text' : 'password';
                 $('.password-edit').attr('type', type);
+            });
+
+            $('#userForm').on('submit', function() {
+                $('#btnSubmit').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Menyimpan...');
             });
         });
     </script>

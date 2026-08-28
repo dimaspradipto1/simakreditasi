@@ -19,7 +19,7 @@
                     <div class="card-body">
                         <h5 class="card-title">Form Tambah Pengguna</h5>
 
-                        <form action="{{ route('users.store') }}" method="POST" class="row g-3">
+                        <form action="{{ route('users.store') }}" method="POST" class="row g-3" id="userForm">
                             @csrf
                             <div class="col-md-6">
                                 <label for="name" class="form-label">Nama Lengkap</label>
@@ -94,7 +94,7 @@
 
                             <div class="text-end mt-4">
                                 <a href="{{ route('users.index') }}" class="btn btn-secondary px-4">Batal</a>
-                                <button type="submit" class="btn btn-primary px-4">Simpan Data</button>
+                                <button type="submit" class="btn btn-primary px-4" id="btnSubmit">Simpan Data</button>
                             </div>
                         </form>
                     </div>
@@ -110,6 +110,10 @@
             $('#showPassword').on('change', function() {
                 const type = $(this).is(':checked') ? 'text' : 'password';
                 $('.password-input').attr('type', type);
+            });
+
+            $('#userForm').on('submit', function() {
+                $('#btnSubmit').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Menyimpan...');
             });
         });
     </script>
